@@ -182,7 +182,7 @@ async function recognizePhoto(photo0, prog, cancelled, rot, hint) {
       if (il) { const h = il.y1 - il.y0; tries.push([card, 0.58, il.y0 - h * 0.4, 1.0, il.y1 + h * 0.5], [card, 0.58, il.y0 - h, 1.0, il.y1], [card, 0.58, il.y0, 1.0, il.y1 + h]); }
       for (const [img, x0, y0, x1, y1] of tries) {
         const s = (await recRegion(img, x0, y0, x1, y1)).toUpperCase().replace(/[^A-Z0-9]/g, '');
-        const m = s.match(/[A-Z][12]\d{8}/);
+        const m = s.replace(/(^|[^A-Z0-9])1([12]\d{8})(?!\d)/, '$1I$2').replace(/^1([12]\d{8})$/, 'I$1').match(/[A-Z][12]\d{8}/);   // 開頭的 I 讀成 1
         if (m && validId(m[0])) { r.idno = m[0]; un.add('idno'); r._idGuess = true; break; }
       }
     }
